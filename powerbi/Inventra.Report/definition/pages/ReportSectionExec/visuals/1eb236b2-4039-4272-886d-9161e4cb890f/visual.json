@@ -1,0 +1,157 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1eb236b2-4039-4272-886d-9161e4cb890f",
+  "position": {
+    "x": 942,
+    "y": 470,
+    "z": 240,
+    "height": 234,
+    "width": 318,
+    "tabOrder": 240
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "EXECUTIVE INSIGHTS",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#14283F",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 Realized $494.97M net on $550.23M gross revenue (10.04% discount cost across 9.98M units).",
+                    "textStyle": {
+                      "fontSize": "7.8pt",
+                      "color": "#263445",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 Unit velocity stayed steady at ~13.6K units/day across all 24 complete months (2022\u20132023).",
+                    "textStyle": {
+                      "fontSize": "7.8pt",
+                      "color": "#263445",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 Store S005 ($100.5M) and Furniture ($100.2M) lead; all stores and categories stay tightly balanced.",
+                    "textStyle": {
+                      "fontSize": "7.8pt",
+                      "color": "#263445",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022 5%\u201320% discounts show no detectable unit lift in observational data (ANOVA p = 0.918).",
+                    "textStyle": {
+                      "fontSize": "7.8pt",
+                      "color": "#263445",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDF3ED'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#159A91'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Inventra Retail Analytics",
+  "dataColors": [
+    "#14283F",
+    "#159A91",
+    "#E6A23C",
+    "#8391A2",
+    "#2B5B84",
+    "#48B5AC",
+    "#F0C070",
+    "#263445"
+  ],
+  "background": "#F5F7FA",
+  "foreground": "#263445",
+  "tableAccent": "#159A91",
+  "good": "#159A91",
+  "neutral": "#8391A2",
+  "bad": "#E6A23C",
+  "textClasses": {
+    "callout": {
+      "fontSize": 20,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14283F"
+    },
+    "title": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14283F"
+    },
+    "header": {
+      "fontSize": 8.5,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#263445"
+    },
+    "label": {
+      "fontSize": 8.5,
+      "fontFace": "Segoe UI",
+      "color": "#263445"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "fontSize": 20,
+            "color": {
+              "solid": {
+                "color": "#14283F"
+              }
+            }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#14283F"
+              }
+            },
+            "fontSize": 8.5
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#263445"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#F5F7FA"
+              }
+            },
+            "fontSize": 8.5
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#14283F"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#DDF3ED"
+              }
+            },
+            "fontSize": 8.5
+          }
+        ]
+      }
+    }
+  }
+}
