@@ -1,141 +1,147 @@
 # Inventra – Retail Sales & Inventory Analytics
 
-Inventra is an end-to-end retail analytics project that analyzes daily store sales, discount impact, inventory health, and demand forecast accuracy across multiple stores and products. Built with Python, Microsoft SQL Server, and Power BI, it turns 73,100 daily store-product records into clear commercial and operational insights.
+Inventra is a retail analytics project that helps understand sales performance, revenue, discounts, inventory levels, and demand forecasts across multiple stores and products. It uses **Python, Microsoft SQL Server, and Power BI** to analyze 73,100 retail records and turn them into useful business insights.
 
 ---
 
-## 1. Project Introduction
+## 1. Project Overview
 
-Retail teams need reliable visibility into revenue trends, discount costs, stock balance, and forecast quality to make sound day-to-day decisions. Inventra integrates data preparation and statistical checks in Python, structured warehousing and analytical queries in SQL Server (`InventraDB`), and interactive reporting in Power BI. The final output is a reproducible analytics workflow paired with a four-page Power BI dashboard designed for both executive review and operational analysis.
+Retail businesses need to understand how their products perform, how discounts affect revenue, and whether inventory is being managed effectively.
 
----
+Inventra brings these areas together through a complete analytics workflow:
+
+- Python for data cleaning, preparation, and analysis.
+- SQL Server for storing data and performing business queries.
+- Power BI for interactive dashboards and visual reporting.
+
+The project helps identify sales trends, pricing patterns, inventory risks, and forecast issues.
 
 ## 2. Business Objectives
 
-- Track overall retail sales, gross revenue, discount amounts, and net revenue trends across 24 complete months.
-- Evaluate discount tiers and pricing behavior relative to unit sales and realized revenue.
-- Assess inventory health, overstock and understock exposure, and replenishment responsiveness.
-- Audit the supplied demand forecast for systematic bias, error magnitude, and invalid values.
-- Compare commercial and inventory performance across stores, products, and categories.
-
----
+- Analyze sales, revenue, and discount performance.
+- Understand product, category, and store performance.
+- Identify overstock and understock situations.
+- Evaluate inventory and replenishment patterns.
+- Measure demand forecast errors and identify unusual values.
 
 ## 3. Tools & Technologies
 
-- **Python:** Pandas, NumPy, SciPy, Scikit-learn, Matplotlib, Seaborn
-- **Database:** Microsoft SQL Server, T-SQL (`InventraDB`)
-- **Visualization:** Power BI, DAX, Power Query
-- **Development:** Jupyter Notebook, Git, GitHub
-
----
+| Area                   | Technologies                                   |
+| :--------------------- | :--------------------------------------------- |
+| Programming & Analysis | Python, Pandas, NumPy, SciPy, Scikit-learn     |
+| Database               | Microsoft SQL Server, T-SQL                    |
+| Visualization          | Power BI, DAX, Power Query                     |
+| Development            | Jupyter Notebook, Git, GitHub                  |
 
 ## 4. Dashboard Preview
 
-The Power BI report contains four analytical pages in total. Below are the two primary dashboard views.
+The Inventra Power BI report contains four interactive analytical pages. The two main dashboards are shown below.
 
-**Dashboard 1 — Executive Overview**
+**Executive Overview**
 
-Summarizes net and gross revenue, discount leakage, daily-normalized sales trends, store and category performance, and key business takeaways.
+Provides a summary of revenue, discounts, sales trends, and store and category performance.
 
 ![Executive Overview](assets/dashboard/01_executive_overview.png)
 
-**Dashboard 2 — Inventory & Replenishment**
+**Inventory & Replenishment**
 
-Highlights stock health distribution, overstock and understock patterns, inventory depletion proxy days, replenishment ordering behavior, and Store × Product risk detail.
+Shows inventory health, overstock and understock patterns, potential stock depletion, and replenishment risks.
 
 ![Inventory & Replenishment](assets/dashboard/02_inventory_replenishment.png)
 
----
-
 ## 5. Dataset Overview
 
-This project uses the synthetic *Retail Store Inventory Forecasting Dataset* created by Anirudh Chauhan on Kaggle (see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for full dataset and source attribution).
+The project uses the synthetic *Retail Store Inventory Forecasting Dataset* by Anirudh Chauhan, available on Kaggle. Source details are provided in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-- 73,100 daily store-product records
-- 731 calendar dates (January 1, 2022 to January 1, 2024)
-- 5 stores (`S001`–`S005`)
-- 20 products (`P0001`–`P0020`)
-- 5 product categories
-- 4 regions
-- Zero missing values
-- Zero duplicate records at the intended grain (`Date × Store × Product`)
+| Dataset Detail    |  Count |
+| :---------------- | -----: |
+| Total Records     | 73,100 |
+| Calendar Dates    |    731 |
+| Stores            |      5 |
+| Products          |     20 |
+| Categories        |      5 |
+| Regions           |      4 |
+| Missing Values    |      0 |
+| Duplicate Records |      0 |
 
----
+The data covers January 2022 to January 2024, with daily records for each store and product.
 
 ## 6. Key Business Findings
 
-| Metric | Result |
-| :--- | :--- |
-| Gross Revenue | $550,228,884.91 |
-| Discount Amount | $55,257,528.65 |
-| Net Revenue | $494,971,356.26 |
-| Units Sold | 9,975,582 |
-| Sell-Through Rate | 49.72% |
-| Inventory Depletion Days (Proxy) | 369 |
-| Overstocked Records | 34,366 |
-| Forecast MAE | 8.338 |
+| Metric                           |          Result |
+| :------------------------------- | --------------: |
+| Gross Revenue                    | $550,228,884.91 |
+| Discount Amount                  |  $55,257,528.65 |
+| Net Revenue                      | $494,971,356.26 |
+| Units Sold                       |       9,975,582 |
+| Sell-Through Rate                |          49.72% |
+| Inventory Depletion Days (Proxy) |             369 |
+| Overstocked Records              |          34,366 |
+| Forecast MAE                     |           8.338 |
 
-- **Discounts reduced net revenue without a detectable volume lift:** In this observational dataset, discount tiers of 5%–20% showed no statistically significant association with higher unit sales while reducing net revenue per record; this does not prove causation in real retail stores.
-- **Replenishment and stock depletion appear uncalibrated:** Overstocked records (47.45% of valid-forecast rows) occurred alongside 369 inventory depletion days, while average units ordered stayed flat across stock tiers. Because the dataset lacks lost-sales records, depletion days are reported as a potential stockout proxy rather than confirmed stockouts.
-- **Forecast evaluation reveals bias and anomalies:** The supplied forecast averaged +5.030 units above actual sales and contained 673 negative values (isolated from stock-ratio metrics). Forecast error metrics reflect the supplied column and must not be interpreted as proven ex-ante demand-prediction accuracy.
+**Key Insights**
 
----
+- **Discount performance:** Higher discount tiers reduced net revenue, but the analysis found no statistically significant increase in unit sales.
+- **Inventory management:** Overstock occurred alongside potential inventory depletion, indicating opportunities to improve replenishment planning.
+- **Forecast evaluation:** The supplied forecasts showed an average positive bias of 5.030 units and contained 673 negative values.
+
+*Note: Inventory depletion is treated as a potential stockout indicator, not confirmed lost sales. Discount findings are observational and do not establish causation. Forecast evaluation does not prove real-world demand-prediction accuracy.*
 
 ## 7. Project Structure
 
 ```text
 Inventra/
-├── assets/          # Dashboard preview screenshots
-├── config/          # Sample SQL Server and pipeline configuration
-├── data/            # Raw CSV and processed star-schema datasets
-├── docs/            # Architecture, KPI definitions, setup, and audit notes
-├── notebooks/       # Exploratory and analytical Jupyter notebooks
-├── powerbi/         # Power BI PBIP project, semantic model, and report pages
-├── python/          # Data preparation, analytics, and chart scripts
-├── reports/         # Validation JSON, SQL execution log, and Python figures
-├── sql/             # SQL Server DDL, ETL, views, and analytical queries
-├── tests/           # Automated data quality and parity tests
-├── README.md        # Project overview and usage guide
-└── requirements.txt # Python package dependencies
+├── assets/          # Dashboard screenshots
+├── config/          # Configuration files
+├── data/            # Raw and processed datasets
+├── docs/            # Project documentation
+├── notebooks/       # Jupyter notebooks
+├── powerbi/         # Power BI report and data model
+├── python/          # Data preparation and analysis
+├── reports/         # Analysis outputs and figures
+├── sql/             # Database and analytical queries
+├── tests/           # Automated tests
+├── README.md
+└── requirements.txt
 ```
-
----
 
 ## 8. How to Run
 
-1. **Install dependencies**
+**1. Install dependencies**
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
+```powershell
+pip install -r requirements.txt
+```
 
-2. **Run Python data preparation**
+**2. Prepare the data**
 
-   ```powershell
-   python -m python.data_prep
-   ```
+```powershell
+python -m python.data_prep
+```
 
-3. **Run the analytics pipeline**
+**3. Run the analysis**
 
-   ```powershell
-   python -m python.analytics
-   ```
+```powershell
+python -m python.analytics
+```
 
-4. **Run automated tests**
+**4. Generate analytical charts**
 
-   ```powershell
-   python tests/test_pipeline.py
-   ```
+```powershell
+python -m python.charts
+```
 
-5. **Open the Power BI project**
+**5. Run automated tests**
 
-   Open `powerbi/Inventra.pbip` in Power BI Desktop and click **Refresh**.
-
----
+```powershell
+python tests/test_pipeline.py
+```
 
 ## 9. SQL Database Setup
 
-The project uses a separate Microsoft SQL Server database named `InventraDB`. Execute the six scripts strictly in order using `sqlcmd`, Azure Data Studio, or SSMS:
+Inventra uses Microsoft SQL Server with a dedicated database named `InventraDB`.
+
+Execute the following SQL scripts in order using SQL Server Management Studio (SSMS), Azure Data Studio, or `sqlcmd`.
 
 1. `sql/schema/01_schema_ddl.sql`
 2. `sql/staging/02_etl_load_and_dq.sql`
@@ -144,12 +150,19 @@ The project uses a separate Microsoft SQL Server database named `InventraDB`. Ex
 5. `sql/analysis/05_inventory_replenishment_queries.sql`
 6. `sql/analysis/06_demand_forecast_audit_queries.sql`
 
----
-
 ## 10. Power BI Dashboard
 
-- **Entry point:** `powerbi/Inventra.pbip`
-- **Analytical pages (4):** Executive Overview, Inventory & Replenishment, Pricing & Products, and Forecast Audit & Context
-- **Semantic model:** Star schema with 6 conformed dimension tables (`dim_date`, `dim_store`, `dim_product`, `dim_category`, `dim_region`, `dim_market_context`) and 1 fact table (`fact_daily_inventory_sales`)
-- **DAX measures:** 32 measures stored in the `_Measures` table
-- **Refresh:** Open the PBIP file in Power BI Desktop, verify the local CSV folder path under **Data source settings** if moved, and click **Refresh**
+The Power BI report provides four analytical pages:
+
+1. Executive Overview
+2. Inventory & Replenishment
+3. Pricing & Products
+4. Forecast Audit & Context
+
+**Project details:**
+
+- Report file: `powerbi/Inventra.pbip`
+- Data model: 7 tables arranged in a star schema.
+- DAX: 32 analytical measures.
+
+Open `powerbi/Inventra.pbip` in Power BI Desktop, verify the data source paths if the project has been moved, and select **Refresh** to load the data.
